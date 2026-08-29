@@ -70,7 +70,7 @@ onUnmounted(() => { document.removeEventListener('click', handleClickOutside) })
 
 <style scoped>
 .history-item {
-  background: transparent;
+  background: var(--surface-card);
   border-radius: var(--radius-md);
   padding: var(--sp-3);
   cursor: pointer;
@@ -80,27 +80,15 @@ onUnmounted(() => { document.removeEventListener('click', handleClickOutside) })
   overflow: visible;
   max-height: 120px;
 }
-.history-item::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 50%;
-  transform: translateY(-50%);
-  width: 3px; height: 0;
-  background: var(--accent);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  transition: height var(--duration-fast) ease;
-}
 .history-item:hover {
   background: var(--surface-card);
   border-color: var(--border-default);
   transform: translateX(2px);
 }
-.history-item:hover::before { height: 40%; }
 .history-item.active {
-  background: var(--accent-muted);
-  border-color: var(--accent-border);
+  background: var(--surface-card-hover);
+  border-color: var(--border-default);
 }
-.history-item.active::before { height: 60%; }
 
 .history-header {
   display: flex;
@@ -118,15 +106,15 @@ onUnmounted(() => { document.removeEventListener('click', handleClickOutside) })
   letter-spacing: 0.3px;
 }
 .history-item.active .history-tag {
-  background: var(--accent-muted);
-  color: var(--accent);
+  background: var(--surface-card);
+  color: var(--text-secondary);
 }
 .rounds-badge {
   font-size: 10px;
   padding: 2px 6px;
   border-radius: var(--radius-sm);
-  background: var(--accent-muted);
-  color: var(--accent);
+  background: var(--surface-card-hover);
+  color: var(--text-secondary);
   font-weight: var(--weight-semibold);
   margin-left: 4px;
 }

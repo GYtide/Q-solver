@@ -14,7 +14,7 @@ export const useSettingsStore = defineStore('settings', () => {
     assistantModel: '',
     prompt: '',
     domainId: 'general-assistant',
-    transparency: 0,
+    transparency: 1,
     keepContext: false,
     screenshotMode: 'window',
     resumePath: '',
@@ -180,7 +180,7 @@ export const useSettingsStore = defineStore('settings', () => {
     settings.resumeContent = config.resumeContent || ''
     settings.screenshotMode = config.screenshotMode || 'window'
 
-    const opacity = config.opacity !== undefined ? config.opacity : 1.0
+    const opacity = config.opacity !== undefined ? config.opacity : 0.0
     settings.transparency = 1.0 - opacity
     applyTransparency(opacity)
     Object.assign(tempSettings, JSON.parse(JSON.stringify(settings)))

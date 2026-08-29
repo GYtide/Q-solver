@@ -45,7 +45,7 @@ func NewDefaultConfig() Config {
 		ResumePath:         "",
 		Prompt:             "",
 		DomainId:           "general-assistant", // 默认选择通用的
-		Opacity:            1.0,
+		Opacity:            0.0,
 		KeepContext:        false,
 		InterruptThinking:  false,
 		ScreenshotMode:     "fullscreen", // 默认全屏截图，确保捕获完整内容

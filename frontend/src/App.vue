@@ -32,8 +32,6 @@
     </div>
   </div>
 
-  <div class="disclaimer">Q-Solver 的回答仅供参考。</div>
-
   <ResizeHandle />
 </template>
 
@@ -360,15 +358,4 @@ onMounted(() => {
 .overlay-fade-enter-from .warn-dialog,
 .overlay-fade-leave-to .warn-dialog { transform: scale(0.95) translateY(8px); }
 
-.disclaimer {
-  text-align: center;
-  font-size: 10px;
-  color: var(--text-muted);
-  padding: 2px 0 0;
-  pointer-events: none;
-  user-select: none;
-  flex-shrink: 0;
-  letter-spacing: 0.3px;
-  opacity: 0.7;
-}
 </style>

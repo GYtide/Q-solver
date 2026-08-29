@@ -1,23 +1,7 @@
 <template>
   <div class="top-bar-wrapper" style="--wails-draggable: drag">
     <div class="top-bar">
-      <div class="bar-left" style="--wails-draggable: no-drag">
-        <div class="logo">Q</div>
-        <div class="scene-pill">
-          <Icon name="camera" :size="14" />
-          <span>截图解题</span>
-        </div>
-      </div>
-
       <div class="bar-right" style="--wails-draggable: no-drag">
-        <div class="shortcuts-hint">
-          <kbd>{{ settingsStore.solveShortcut }}</kbd>
-          <kbd>{{ settingsStore.sendShortcut }}</kbd>
-          <kbd>{{ settingsStore.toggleShortcut }}</kbd>
-        </div>
-
-        <div class="bar-divider" />
-
         <button class="bar-btn" ref="statusBtnRef" @click="toggleStatusPanel" :title="'状态: ' + settingsStore.statusText">
           <span class="status-dot" :class="statusClass"></span>
         </button>
@@ -176,7 +160,7 @@ function showSettingsTooltip() {
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--sp-2);
   pointer-events: auto;
   box-shadow: var(--shadow-md), 0 0 0 1px var(--border-subtle);
@@ -187,57 +171,10 @@ function showSettingsTooltip() {
   max-width: 95vw;
 }
 .top-bar:hover { border-color: var(--border-hover); }
-.bar-left {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-}
-.logo {
-  width: 26px;
-  height: 26px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--accent-gradient);
-  border-radius: var(--radius-sm);
-  font-size: 13px;
-  font-weight: 800;
-  color: white;
-  flex-shrink: 0;
-  letter-spacing: -0.5px;
-}
-.scene-pill {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-1);
-  background: var(--surface-card);
-  border-radius: var(--radius-full);
-  padding: var(--sp-1) var(--sp-2-5);
-  color: var(--text-primary);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
-  white-space: nowrap;
-}
 .bar-right {
   display: flex;
   align-items: center;
   gap: 2px;
-}
-.shortcuts-hint {
-  display: flex;
-  gap: var(--sp-1);
-  align-items: center;
-}
-.shortcuts-hint kbd {
-  padding: 2px 5px;
-  border-radius: var(--radius-xs);
-  background: var(--surface-card);
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: var(--weight-semibold);
-  color: var(--text-muted);
-  line-height: 1;
 }
 .bar-divider {
   width: 1px;

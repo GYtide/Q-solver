@@ -77,12 +77,8 @@ const previewText = computed(() => {
 
 <style scoped>
 .thinking-block {
-  border-left: 2px solid var(--border-default);
   margin-bottom: var(--sp-4);
   transition: all var(--duration-base) var(--ease-smooth);
-}
-.thinking-block.active {
-  border-left-color: var(--accent);
 }
 .thinking-block.stalled {
   opacity: 0.75;
@@ -166,12 +162,16 @@ const previewText = computed(() => {
   padding: var(--sp-2) var(--sp-3);
   max-height: 300px;
   overflow-y: auto;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
 }
 .thinking-content pre {
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: var(--leading-relaxed);
   color: var(--text-muted);
+  background: transparent;
   white-space: pre-wrap;
   word-break: break-word;
   margin: 0;

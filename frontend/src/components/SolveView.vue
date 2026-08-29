@@ -244,12 +244,6 @@ const hasAnyContent = computed(() => {
   padding: var(--sp-5);
 }
 
-/* Text shadow for high transparency readability */
-.ai-response,
-.md-body {
-  text-shadow: 0 0 10px rgba(var(--app-bg-r, 12), var(--app-bg-g, 12), var(--app-bg-b, 16), var(--text-shadow-a, 0));
-}
-
 /* ---- Chat Round ---- */
 .chat-round {
   margin-bottom: var(--sp-2);
@@ -258,8 +252,24 @@ const hasAnyContent = computed(() => {
 /* AI response */
 .ai-response {
   line-height: var(--leading-loose);
-  color: var(--text-primary);
+  color: var(--text-muted);
   font-size: var(--text-base);
+}
+.ai-response :deep(h1),
+.ai-response :deep(h2),
+.ai-response :deep(h3),
+.ai-response :deep(h4),
+.ai-response :deep(p),
+.ai-response :deep(li),
+.ai-response :deep(td),
+.ai-response :deep(th),
+.ai-response :deep(blockquote),
+.ai-response :deep(strong),
+.ai-response :deep(em) {
+  color: var(--text-muted);
+}
+.ai-response :deep(li::marker) {
+  color: var(--text-muted);
 }
 
 /* Streaming cursor */
