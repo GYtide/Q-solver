@@ -473,7 +473,7 @@ onUnmounted(() => {
   position: fixed;
   max-height: min(240px, 35vh);
   overflow-y: auto;
-  background: var(--surface-popover);
+  background: var(--settings-popover-bg);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-xl);
@@ -498,7 +498,9 @@ onUnmounted(() => {
 }
 
 .provider-dropdown-portal .dropdown-item:last-child { border-bottom: none; }
-.provider-dropdown-portal .dropdown-item:hover { background: var(--surface-card-hover); }
+.provider-dropdown-portal .dropdown-item:hover {
+  background: var(--settings-card-hover-bg);
+}
 .provider-dropdown-portal .dropdown-item.selected { background: var(--accent-muted); }
 
 .provider-dropdown-portal .provider-logo {

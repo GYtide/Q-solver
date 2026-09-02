@@ -3,6 +3,7 @@ import { reactive, ref, computed, watch } from 'vue'
 import { api } from '../services/api'
 import { useUIStore } from './ui'
 import { currentTheme, setTheme } from '../services/theme'
+import { getSettingsSurfaceAlphas } from '../utils/transparency.mjs'
 
 export const useSettingsStore = defineStore('settings', () => {
   const ui = useUIStore()
@@ -140,6 +141,13 @@ export const useSettingsStore = defineStore('settings', () => {
     root.style.setProperty('--surface-elevated-a', String(opacity * (isLight ? 0.96 : 0.92)))
     root.style.setProperty('--surface-card-a', String(opacity * (isLight ? 0.78 : 0.80)))
     root.style.setProperty('--surface-card-hover-a', String(opacity * (isLight ? 0.86 : 0.88)))
+
+    const settingsSurfaceAlphas = getSettingsSurfaceAlphas(opacity, isLight)
+    root.style.setProperty('--settings-popover-a', String(settingsSurfaceAlphas.popover))
+    root.style.setProperty('--settings-elevated-a', String(settingsSurfaceAlphas.elevated))
+    root.style.setProperty('--settings-card-a', String(settingsSurfaceAlphas.card))
+    root.style.setProperty('--settings-card-hover-a', String(settingsSurfaceAlphas.cardHover))
+    root.style.setProperty('--settings-input-a', String(settingsSurfaceAlphas.input))
   }
 
   async function loadSettings() {

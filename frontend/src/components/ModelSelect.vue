@@ -287,7 +287,7 @@ onUnmounted(() => { document.removeEventListener('click', handleClickOutside) })
   position: fixed;
   max-height: min(240px, 35vh);
   overflow-y: auto;
-  background: var(--surface-popover);
+  background: var(--settings-popover-bg);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-xl);
@@ -309,7 +309,9 @@ onUnmounted(() => { document.removeEventListener('click', handleClickOutside) })
 }
 
 .model-dropdown-portal .dropdown-item:last-child { border-bottom: none; }
-.model-dropdown-portal .dropdown-item:hover { background: var(--surface-card-hover); }
+.model-dropdown-portal .dropdown-item:hover {
+  background: var(--settings-card-hover-bg);
+}
 .model-dropdown-portal .dropdown-item.selected { background: var(--accent-muted); }
 
 .model-dropdown-portal .provider-logo {

@@ -178,6 +178,38 @@ const screenshotConfig = computed({
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   pointer-events: auto;
+
+  /* Keep settings surfaces local so global popovers remain unchanged. */
+  --surface-popover: rgba(
+    var(--surface-popover-r),
+    var(--surface-popover-g),
+    var(--surface-popover-b),
+    var(--settings-popover-a)
+  );
+  --surface-elevated: rgba(
+    var(--surface-elevated-r),
+    var(--surface-elevated-g),
+    var(--surface-elevated-b),
+    var(--settings-elevated-a)
+  );
+  --surface-card: rgba(
+    var(--surface-card-r),
+    var(--surface-card-g),
+    var(--surface-card-b),
+    var(--settings-card-a)
+  );
+  --surface-card-hover: rgba(
+    var(--surface-card-hover-r),
+    var(--surface-card-hover-g),
+    var(--surface-card-hover-b),
+    var(--settings-card-hover-a)
+  );
+  --surface-input: rgba(
+    var(--surface-input-r),
+    var(--surface-input-g),
+    var(--surface-input-b),
+    var(--settings-input-a)
+  );
 }
 
 .modal-content {
@@ -193,6 +225,7 @@ const screenshotConfig = computed({
   flex-direction: column;
   overflow: hidden;
   animation: modalIn 0.25s var(--ease-out);
+  transition: background-color var(--duration-base) ease;
 }
 
 @keyframes modalIn {
