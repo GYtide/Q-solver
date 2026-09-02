@@ -197,7 +197,7 @@ export const useSettingsStore = defineStore('settings', () => {
 
     const opacity = config.opacity !== undefined ? config.opacity : 0.0
     settings.transparency = 1.0 - opacity
-    setLowContrastMode(settings.lowContrastMode)
+    setLowContrastMode(document.documentElement, settings.lowContrastMode)
     applyTransparency(opacity)
     Object.assign(tempSettings, JSON.parse(JSON.stringify(settings)))
   }
@@ -344,12 +344,12 @@ export const useSettingsStore = defineStore('settings', () => {
 
   function resetTempSettings() {
     Object.assign(tempSettings, settings)
-    setLowContrastMode(settings.lowContrastMode)
+    setLowContrastMode(document.documentElement, settings.lowContrastMode)
     applyTransparency(1.0 - settings.transparency)
   }
 
   function applyLowContrastMode(enabled) {
-    setLowContrastMode(enabled)
+    setLowContrastMode(document.documentElement, enabled)
     applyTransparency(1.0 - (tempSettings.transparency ?? settings.transparency ?? 0))
   }
 

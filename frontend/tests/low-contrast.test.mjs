@@ -20,6 +20,10 @@ const domainSelectorSource = fs.readFileSync(
   new URL('../src/components/DomainSelector.vue', import.meta.url),
   'utf8'
 )
+const settingsStoreSource = fs.readFileSync(
+  new URL('../src/stores/settings.js', import.meta.url),
+  'utf8'
+)
 
 function createRootStub() {
   const attributes = new Map()
@@ -49,6 +53,17 @@ test('removes low contrast mode from the document root when disabled', () => {
   setLowContrastMode(root, false)
 
   assert.equal(root.attributes.has(LOW_CONTRAST_ATTRIBUTE), false)
+})
+
+test('passes the document root whenever settings apply low contrast mode', () => {
+  const calls = [...settingsStoreSource.matchAll(/setLowContrastMode\(([^)]*)\)/g)]
+    .map((match) => match[1].replace(/\s+/g, ' ').trim())
+
+  assert.ok(calls.length >= 3, 'Settings store should apply low contrast mode at each lifecycle boundary')
+  assert.ok(
+    calls.every((args) => args.startsWith('document.documentElement,')),
+    `Every low contrast call must receive the document root: ${calls.join('; ')}`
+  )
 })
 
 test('places the low contrast setting below the transparency control', () => {
