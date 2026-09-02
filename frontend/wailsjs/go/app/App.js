@@ -74,6 +74,10 @@ export function ParseResume() {
   return window['go']['app']['App']['ParseResume']();
 }
 
+export function Quit() {
+  return window['go']['app']['App']['Quit']();
+}
+
 export function RemoveFocus() {
   return window['go']['app']['App']['RemoveFocus']();
 }

@@ -60,8 +60,8 @@ func main() {
 		OnShutdown: app.OnShutdown,
 		SingleInstanceLock: &options.SingleInstanceLock{
 			UniqueId: "6c201f7f-17c8-4029-8000-2f9035fea412",
-			OnSecondInstanceLaunch: func(secondInstanceData options.SecondInstanceData) {
-				app.Show()
+			OnSecondInstanceLaunch: func(_ options.SecondInstanceData) {
+				app.Quit()
 			},
 		},
 	})

@@ -40,6 +40,8 @@ export function OpenScreenCaptureSettings():Promise<void>;
 
 export function ParseResume():Promise<string>;
 
+export function Quit():Promise<void>;
+
 export function RemoveFocus():Promise<void>;
 
 export function RemoveLastScreenshot():Promise<void>;

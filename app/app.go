@@ -96,6 +96,11 @@ func (a *App) EmitEvent(eventName string, data ...interface{}) {
 	runtime.EventsEmit(a.ctx, eventName, data...)
 }
 
+// Quit 请求应用正常退出
+func (a *App) Quit() {
+	runtime.Quit(a.ctx)
+}
+
 func (a *App) Show() {
 	runtime.WindowShow(a.ctx)
 }
