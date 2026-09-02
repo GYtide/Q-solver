@@ -3,8 +3,7 @@
     <section class="overview-card">
       <div class="overview-header">
         <div class="overview-logo">
-          <div v-if="selectedProviderLogo.trim().startsWith('<svg')" v-html="selectedProviderLogo"></div>
-          <img v-else :src="selectedProviderLogo" :alt="selectedProviderName" />
+          <ProviderLogo :logo="selectedProviderLogo" :alt="selectedProviderName" />
         </div>
         <div class="overview-copy">
           <span class="overview-tag">OPENAI-COMPATIBLE</span>
@@ -23,8 +22,7 @@
         <div class="select-shell" :class="{ open: isOpen }" @click="toggle" ref="selectRef">
           <div class="select-leading">
             <div class="provider-logo">
-              <div v-if="selectedProviderLogo.trim().startsWith('<svg')" v-html="selectedProviderLogo"></div>
-              <img v-else :src="selectedProviderLogo" :alt="selectedProviderName" />
+              <ProviderLogo :logo="selectedProviderLogo" :alt="selectedProviderName" />
             </div>
           </div>
           <div class="select-body">
@@ -100,8 +98,7 @@
             @click.stop="selectProvider(provider.code)"
           >
             <div class="provider-logo">
-              <div v-if="provider.logo.trim().startsWith('<svg')" v-html="provider.logo"></div>
-              <img v-else :src="provider.logo" :alt="provider.name" />
+              <ProviderLogo :logo="provider.logo" :alt="provider.name" />
             </div>
             <div class="dropdown-copy">
               <span class="dropdown-title">{{ provider.name }}</span>
@@ -124,6 +121,7 @@ import {
   getProviderLogoByCode,
   guessProviderFromBaseURL,
 } from '../utils/modelCapabilities'
+import ProviderLogo from './ProviderLogo.vue'
 
 const props = defineProps({
   apiKey: { type: String, default: '' },

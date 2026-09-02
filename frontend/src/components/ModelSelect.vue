@@ -4,8 +4,7 @@
       <div class="selected-item">
         <template v-if="modelValue">
           <div class="provider-logo">
-            <div v-if="getProviderLogo(modelValue) && getProviderLogo(modelValue).trim().startsWith('<svg')" v-html="getProviderLogo(modelValue)"></div>
-            <img v-else-if="getProviderLogo(modelValue)" :src="getProviderLogo(modelValue)" alt="logo" />
+            <ProviderLogo :logo="getProviderLogo(modelValue)" :alt="getProviderName(modelValue)" />
           </div>
           <div class="model-info">
             <span class="model-name">{{ modelValue }}</span>
@@ -63,8 +62,7 @@
             <div v-for="model in models" :key="model" class="dropdown-item"
               :class="{ selected: modelValue === model }" @click.stop="selectModel(model)">
               <div class="provider-logo">
-                <div v-if="getProviderLogo(model) && getProviderLogo(model).trim().startsWith('<svg')" v-html="getProviderLogo(model)"></div>
-                <img v-else-if="getProviderLogo(model)" :src="getProviderLogo(model)" alt="logo" />
+                <ProviderLogo :logo="getProviderLogo(model)" :alt="getProviderName(model)" />
               </div>
               <div class="model-info">
                 <span class="model-name">{{ model }}</span>
@@ -111,6 +109,7 @@
 <script setup>
 import { ref, reactive, nextTick, onMounted, onUnmounted } from 'vue'
 import { getProviderLogo, getProviderName, getModelCapabilities, formatContextLength } from '../utils/modelCapabilities'
+import ProviderLogo from './ProviderLogo.vue'
 
 const props = defineProps({
   modelValue: { type: String, default: '' },

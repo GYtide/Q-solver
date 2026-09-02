@@ -274,11 +274,11 @@ body {
 .hljs-params { color: var(--hljs-params); }
 .hljs-deletion {
   color: var(--hljs-variable);
-  background: rgba(224, 108, 117, 0.10);
+  background: var(--hljs-deletion-bg);
 }
 .hljs-addition {
   color: var(--hljs-string);
-  background: rgba(152, 195, 121, 0.10);
+  background: var(--hljs-addition-bg);
 }
 .hljs-emphasis { font-style: italic; }
 .hljs-strong { font-weight: bold; }

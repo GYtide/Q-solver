@@ -52,6 +52,21 @@
               step="0.05"
             />
           </div>
+
+          <div class="form-group low-contrast-setting">
+            <div class="low-contrast-copy">
+              <label for="low-contrast-mode">低对比度模式</label>
+              <p>仅影响应用界面颜色，不影响截图和图片内容</p>
+            </div>
+            <label class="switch" for="low-contrast-mode">
+              <input
+                id="low-contrast-mode"
+                v-model="settingsStore.tempSettings.lowContrastMode"
+                type="checkbox"
+              />
+              <span class="slider" aria-hidden="true"></span>
+            </label>
+          </div>
         </div>
 
         <div v-show="ui.activeTab === 'model'" class="tab-pane model-tab">
@@ -346,12 +361,95 @@ const screenshotConfig = computed({
 
 .form-group { margin-bottom: var(--sp-5); }
 
+.low-contrast-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.low-contrast-copy {
+  min-width: 0;
+}
+
+.low-contrast-copy label {
+  margin-bottom: var(--sp-1);
+}
+
+.low-contrast-copy p {
+  color: var(--text-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-relaxed);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+
+.switch input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: var(--surface-input);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  transition: all var(--duration-base) ease;
+}
+
+.slider::before {
+  position: absolute;
+  content: '';
+  width: 16px;
+  height: 16px;
+  left: 2px;
+  top: 2px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  transition: transform var(--duration-base) ease, background-color var(--duration-base) ease;
+}
+
+.switch input:checked + .slider {
+  background: var(--accent-muted);
+  border-color: var(--accent);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(18px);
+  background: var(--accent);
+}
+
+.switch input:focus-visible + .slider {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .form-group label {
   display: block;
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-primary);
   margin-bottom: var(--sp-2);
+}
+
+.low-contrast-copy > label {
+  display: block;
+  margin-bottom: var(--sp-1);
+}
+
+.low-contrast-setting > .switch {
+  display: inline-block;
+  margin-bottom: 0;
 }
 
 .model-tab {

@@ -33,6 +33,9 @@ type Config struct {
 
 	// 主题（light / dark）
 	Theme string `json:"theme,omitempty"`
+
+	// 低对比度模式（仅影响应用 UI）
+	LowContrastMode bool `json:"lowContrastMode,omitempty"`
 }
 
 const DefaultModel = ""
@@ -66,6 +69,9 @@ func NewDefaultConfig() Config {
 
 		// 主题默认值
 		Theme: "light",
+
+		// 低对比度模式默认关闭
+		LowContrastMode: false,
 	}
 }
 

@@ -37,7 +37,7 @@ onUnmounted(() => { if (timerInterval) clearInterval(timerInterval) })
   width: 100%;
   background: transparent;
   animation: containerFadeIn 0.4s var(--ease-out);
-  --thinking-gray-light: rgba(229, 231, 235, 0.62);
+  --thinking-gray-light: var(--text-secondary);
 }
 
 .loading-text {

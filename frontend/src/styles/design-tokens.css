@@ -115,6 +115,8 @@
   --code-header-bg: rgba(24, 24, 32, 0.95);
   --code-border: rgba(255, 255, 255, 0.06);
   --code-line-number: rgba(255, 255, 255, 0.20);
+  --hljs-deletion-bg: rgba(224, 108, 117, 0.10);
+  --hljs-addition-bg: rgba(152, 195, 121, 0.10);
 
   /* Syntax highlighting — One Dark inspired */
   --hljs-keyword: #c678dd;
@@ -246,6 +248,8 @@
   --code-header-bg: #eef0f5;
   --code-border: rgba(0, 0, 0, 0.06);
   --code-line-number: rgba(0, 0, 0, 0.20);
+  --hljs-deletion-bg: rgba(220, 38, 38, 0.08);
+  --hljs-addition-bg: rgba(5, 150, 105, 0.08);
 
   /* Syntax highlighting — One Light inspired */
   --hljs-keyword: #a626a4;
@@ -264,6 +268,182 @@
   --scrollbar-thumb-hover: rgba(0, 0, 0, 0.22);
 
   color-scheme: light;
+}
+
+/* ---- Low Contrast Mode ---- */
+/*
+   This mode changes application-owned colors through tokens instead of
+   applying a page-wide filter, so screenshots and other user content keep
+   their original colors.
+*/
+[data-theme="dark"][data-low-contrast="true"] {
+  --app-bg-r: 18;
+  --app-bg-g: 18;
+  --app-bg-b: 18;
+
+  --surface-elevated-r: 34;
+  --surface-elevated-g: 34;
+  --surface-elevated-b: 34;
+  --surface-card-r: 44;
+  --surface-card-g: 44;
+  --surface-card-b: 44;
+  --surface-card-hover-r: 58;
+  --surface-card-hover-g: 58;
+  --surface-card-hover-b: 58;
+  --surface-input-r: 26;
+  --surface-input-g: 26;
+  --surface-input-b: 26;
+  --surface-popover-r: 38;
+  --surface-popover-g: 38;
+  --surface-popover-b: 38;
+  --surface-base: rgba(18, 18, 18, 0.95);
+  --surface-elevated: rgba(34, 34, 34, var(--surface-elevated-a));
+  --surface-card: rgba(44, 44, 44, var(--surface-card-a));
+  --surface-card-hover: rgba(58, 58, 58, var(--surface-card-hover-a));
+  --surface-input: rgba(26, 26, 26, 0.72);
+  --surface-popover: rgba(38, 38, 38, 0.98);
+
+  --accent: #a6a6a6;
+  --accent-hover: #c2c2c2;
+  --accent-muted: rgba(166, 166, 166, 0.14);
+  --accent-border: rgba(166, 166, 166, 0.32);
+  --accent-glow: rgba(166, 166, 166, 0.20);
+  --accent-gradient: linear-gradient(135deg, #a6a6a6, #c2c2c2);
+  --accent-secondary: #b5b5b5;
+  --accent-secondary-muted: rgba(181, 181, 181, 0.14);
+  --accent-secondary-border: rgba(181, 181, 181, 0.32);
+  --scene-solve: #a6a6a6;
+  --scene-solve-muted: rgba(166, 166, 166, 0.14);
+  --scene-live: #b5b5b5;
+  --scene-live-muted: rgba(181, 181, 181, 0.14);
+
+  --text-primary: #eeeeee;
+  --text-secondary: #b9b9b9;
+  --text-tertiary: rgba(185, 185, 185, 0.58);
+  --text-muted: #858585;
+  --text-inverse: #161616;
+  --border-active: var(--accent);
+
+  --color-success: #b8b8b8;
+  --color-warning: #d0d0d0;
+  --color-error: #c5c5c5;
+  --color-info: #a8a8a8;
+  --color-purple: #c0c0c0;
+  --error-bg: rgba(197, 197, 197, 0.12);
+  --error-border: rgba(197, 197, 197, 0.28);
+  --warning-bg: rgba(208, 208, 208, 0.12);
+  --warning-border: rgba(208, 208, 208, 0.28);
+  --success-bg: rgba(184, 184, 184, 0.12);
+  --success-border: rgba(184, 184, 184, 0.28);
+  --info-bg: rgba(168, 168, 168, 0.12);
+  --info-border: rgba(168, 168, 168, 0.28);
+  --purple-bg: rgba(192, 192, 192, 0.14);
+  --purple-border: rgba(192, 192, 192, 0.30);
+  --purple-text: #cfcfcf;
+
+  --shadow-accent: 0 4px 16px rgba(166, 166, 166, 0.20);
+  --code-bg: rgba(24, 24, 24, 0.90);
+  --code-header-bg: rgba(34, 34, 34, 0.95);
+  --code-border: rgba(255, 255, 255, 0.08);
+  --code-line-number: rgba(255, 255, 255, 0.26);
+  --hljs-keyword: #c6c6c6;
+  --hljs-string: #ababab;
+  --hljs-number: #d4d4d4;
+  --hljs-function: #dddddd;
+  --hljs-type: #bdbdbd;
+  --hljs-variable: #a5a5a5;
+  --hljs-operator: #cccccc;
+  --hljs-meta: #dddddd;
+  --hljs-params: #b0b0b0;
+  --hljs-deletion-bg: rgba(197, 197, 197, 0.14);
+  --hljs-addition-bg: rgba(171, 171, 171, 0.14);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.26);
+}
+
+[data-theme="light"][data-low-contrast="true"] {
+  --app-bg-r: 248;
+  --app-bg-g: 248;
+  --app-bg-b: 248;
+
+  --surface-elevated-r: 255;
+  --surface-elevated-g: 255;
+  --surface-elevated-b: 255;
+  --surface-card-r: 242;
+  --surface-card-g: 242;
+  --surface-card-b: 242;
+  --surface-card-hover-r: 232;
+  --surface-card-hover-g: 232;
+  --surface-card-hover-b: 232;
+  --surface-input-r: 245;
+  --surface-input-g: 245;
+  --surface-input-b: 245;
+  --surface-popover-r: 255;
+  --surface-popover-g: 255;
+  --surface-popover-b: 255;
+  --surface-base: rgba(248, 248, 248, 0.98);
+  --surface-elevated: rgba(255, 255, 255, var(--surface-elevated-a));
+  --surface-card: rgba(242, 242, 242, var(--surface-card-a));
+  --surface-card-hover: rgba(232, 232, 232, var(--surface-card-hover-a));
+  --surface-input: rgba(245, 245, 245, 0.72);
+  --surface-popover: rgba(255, 255, 255, 0.98);
+
+  --accent: #555555;
+  --accent-hover: #333333;
+  --accent-muted: rgba(85, 85, 85, 0.10);
+  --accent-border: rgba(85, 85, 85, 0.24);
+  --accent-glow: rgba(85, 85, 85, 0.14);
+  --accent-gradient: linear-gradient(135deg, #555555, #777777);
+  --accent-secondary: #666666;
+  --accent-secondary-muted: rgba(102, 102, 102, 0.10);
+  --accent-secondary-border: rgba(102, 102, 102, 0.24);
+  --scene-solve: #555555;
+  --scene-solve-muted: rgba(85, 85, 85, 0.10);
+  --scene-live: #666666;
+  --scene-live-muted: rgba(102, 102, 102, 0.10);
+
+  --text-primary: #242424;
+  --text-secondary: #5a5a5a;
+  --text-tertiary: rgba(90, 90, 90, 0.64);
+  --text-muted: #858585;
+  --text-inverse: #ffffff;
+  --border-active: var(--accent);
+
+  --color-success: #4f4f4f;
+  --color-warning: #666666;
+  --color-error: #5a5a5a;
+  --color-info: #555555;
+  --color-purple: #626262;
+  --error-bg: rgba(90, 90, 90, 0.08);
+  --error-border: rgba(90, 90, 90, 0.20);
+  --warning-bg: rgba(102, 102, 102, 0.08);
+  --warning-border: rgba(102, 102, 102, 0.20);
+  --success-bg: rgba(79, 79, 79, 0.08);
+  --success-border: rgba(79, 79, 79, 0.20);
+  --info-bg: rgba(85, 85, 85, 0.08);
+  --info-border: rgba(85, 85, 85, 0.20);
+  --purple-bg: rgba(98, 98, 98, 0.08);
+  --purple-border: rgba(98, 98, 98, 0.20);
+  --purple-text: #505050;
+
+  --shadow-accent: 0 4px 16px rgba(85, 85, 85, 0.14);
+  --code-bg: #f2f2f2;
+  --code-header-bg: #e9e9e9;
+  --code-border: rgba(0, 0, 0, 0.08);
+  --code-line-number: rgba(0, 0, 0, 0.26);
+  --hljs-keyword: #5e5e5e;
+  --hljs-string: #696969;
+  --hljs-number: #4e4e4e;
+  --hljs-function: #383838;
+  --hljs-type: #626262;
+  --hljs-variable: #747474;
+  --hljs-operator: #555555;
+  --hljs-meta: #383838;
+  --hljs-params: #404040;
+  --hljs-deletion-bg: rgba(90, 90, 90, 0.10);
+  --hljs-addition-bg: rgba(105, 105, 105, 0.10);
+  --scrollbar-thumb: rgba(0, 0, 0, 0.14);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.26);
 }
 
 /* ---- Shared Tokens (theme-independent) ---- */

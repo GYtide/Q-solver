@@ -21,6 +21,7 @@ export namespace config {
 	    windowWidth?: number;
 	    windowHeight?: number;
 	    theme?: string;
+	    lowContrastMode?: boolean;
 	
 	    static createFrom(source: any = {}) {
 	        return new Config(source);
@@ -48,6 +49,7 @@ export namespace config {
 	        this.windowWidth = source["windowWidth"];
 	        this.windowHeight = source["windowHeight"];
 	        this.theme = source["theme"];
+	        this.lowContrastMode = source["lowContrastMode"];
 	    }
 	
 		convertValues(a: any, classs: any, asMap: boolean = false): any {

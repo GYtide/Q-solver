@@ -4,6 +4,7 @@ import { api } from '../services/api'
 import { useUIStore } from './ui'
 import { currentTheme, setTheme } from '../services/theme'
 import { getSettingsSurfaceAlphas } from '../utils/transparency.mjs'
+import { setLowContrastMode } from '../utils/lowContrast.mjs'
 
 export const useSettingsStore = defineStore('settings', () => {
   const ui = useUIStore()
@@ -24,6 +25,7 @@ export const useSettingsStore = defineStore('settings', () => {
     sharpening: 0,
     grayscale: true,
     noCompression: false,
+    lowContrastMode: false,
   })
 
   const tempSettings = reactive({ ...settings })
@@ -83,6 +85,10 @@ export const useSettingsStore = defineStore('settings', () => {
 
   watch(() => tempSettings.transparency, (newVal) => {
     applyTransparency(1.0 - newVal)
+  })
+
+  watch(() => tempSettings.lowContrastMode, (enabled) => {
+    applyLowContrastMode(enabled)
   })
 
   window.addEventListener('theme-changed', () => {
@@ -187,9 +193,11 @@ export const useSettingsStore = defineStore('settings', () => {
     settings.resumePath = config.resumePath || ''
     settings.resumeContent = config.resumeContent || ''
     settings.screenshotMode = config.screenshotMode || 'window'
+    settings.lowContrastMode = config.lowContrastMode === true
 
     const opacity = config.opacity !== undefined ? config.opacity : 0.0
     settings.transparency = 1.0 - opacity
+    setLowContrastMode(settings.lowContrastMode)
     applyTransparency(opacity)
     Object.assign(tempSettings, JSON.parse(JSON.stringify(settings)))
   }
@@ -274,6 +282,7 @@ export const useSettingsStore = defineStore('settings', () => {
       sharpening: sourceSettings.sharpening,
       grayscale: sourceSettings.grayscale,
       noCompression: sourceSettings.noCompression,
+      lowContrastMode: sourceSettings.lowContrastMode,
       resumePath: sourceSettings.resumePath,
       resumeContent: sourceSettings.resumeContent,
       shortcuts: sourceShortcuts,
@@ -335,7 +344,13 @@ export const useSettingsStore = defineStore('settings', () => {
 
   function resetTempSettings() {
     Object.assign(tempSettings, settings)
+    setLowContrastMode(settings.lowContrastMode)
     applyTransparency(1.0 - settings.transparency)
+  }
+
+  function applyLowContrastMode(enabled) {
+    setLowContrastMode(enabled)
+    applyTransparency(1.0 - (tempSettings.transparency ?? settings.transparency ?? 0))
   }
 
   function recordKey(action) {
