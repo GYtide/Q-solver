@@ -66,7 +66,7 @@ export function StartRecordingKey(arg1:string):Promise<void>;
 
 export function StopRecordingKey():Promise<void>;
 
-export function TestConnection(arg1:string,arg2:string):Promise<string>;
+export function TestConnection(arg1:string,arg2:string,arg3:string):Promise<string>;
 
 export function ToggleClickThrough():Promise<void>;
 

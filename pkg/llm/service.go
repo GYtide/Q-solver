@@ -3,6 +3,7 @@ package llm
 import (
 	"context"
 	"fmt"
+	"strings"
 	"sync"
 	"time"
 
@@ -44,7 +45,7 @@ func (s *Service) GetProvider() Provider {
 	return s.provider
 }
 
-func (s *Service) TestConnection(ctx context.Context, apiKey, model string) string {
+func (s *Service) TestConnection(ctx context.Context, apiKey, model, baseURL string) string {
 	if apiKey == "" {
 		return "API Key 不能为空"
 	}
@@ -58,6 +59,9 @@ func (s *Service) TestConnection(ctx context.Context, apiKey, model string) stri
 
 	tempConfig.APIKey = apiKey
 	tempConfig.Model = model
+	if baseURL = strings.TrimSpace(baseURL); baseURL != "" {
+		tempConfig.BaseURL = baseURL
+	}
 
 	tempProvider := NewOpenAIAdapter(&tempConfig)
 

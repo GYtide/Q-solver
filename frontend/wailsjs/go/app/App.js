@@ -126,8 +126,8 @@ export function StopRecordingKey() {
   return window['go']['app']['App']['StopRecordingKey']();
 }
 
-export function TestConnection(arg1, arg2) {
-  return window['go']['app']['App']['TestConnection'](arg1, arg2);
+export function TestConnection(arg1, arg2, arg3) {
+  return window['go']['app']['App']['TestConnection'](arg1, arg2, arg3);
 }
 
 export function ToggleClickThrough() {

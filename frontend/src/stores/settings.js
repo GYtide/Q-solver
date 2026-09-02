@@ -236,10 +236,7 @@ export const useSettingsStore = defineStore('settings', () => {
     ui.isTestingConnection = true
     ui.connectionStatus = null
     try {
-      const currentConfig = JSON.parse(JSON.stringify(settings))
-      settings.baseURL = tempSettings.baseURL
-      const result = await api.testConnection(tempSettings.apiKey, tempSettings.model)
-      Object.assign(settings, currentConfig)
+      const result = await api.testConnection(tempSettings.apiKey, tempSettings.model, tempSettings.baseURL)
       if (result === '') {
         ui.connectionStatus = { type: 'success', icon: '✓', message: `模型 ${tempSettings.model} 连接成功` }
         ui.showToast('连接测试成功', 'success')

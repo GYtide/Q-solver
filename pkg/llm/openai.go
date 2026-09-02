@@ -3,14 +3,15 @@ package llm
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strings"
 
 	"Q-Solver/pkg/config"
 	"Q-Solver/pkg/logger"
 
-	openai "github.com/openai/openai-go"
-	"github.com/openai/openai-go/option"
+	openai "github.com/openai/openai-go/v3"
+	"github.com/openai/openai-go/v3/option"
 )
 
 type OpenAIAdapter struct {
@@ -116,6 +117,9 @@ func (a *OpenAIAdapter) GenerateContentStream(ctx context.Context, messages []Me
 	}
 
 	if err := stream.Err(); err != nil {
+		if isStreamProtocolError(err) {
+			return Message{}, fmt.Errorf("流式响应格式异常，请检查 API 服务端或中转服务的 SSE 兼容性")
+		}
 		return Message{}, a.parseError(err)
 	}
 
@@ -139,6 +143,21 @@ func (a *OpenAIAdapter) handleThinkingChunk(rawJSON string, builder *strings.Bui
 }
 
 func (a *OpenAIAdapter) parseError(err error) error {
+	if err == nil {
+		return nil
+	}
+	if errors.Is(err, context.Canceled) {
+		return fmt.Errorf("请求已取消")
+	}
+	if errors.Is(err, context.DeadlineExceeded) {
+		return fmt.Errorf("请求超时")
+	}
+
+	var apiErr *openai.Error
+	if errors.As(err, &apiErr) && apiErr.Message != "" {
+		return fmt.Errorf("%s", apiErr.Message)
+	}
+
 	errStr := err.Error()
 
 	startIndex := strings.Index(errStr, "{")
@@ -163,6 +182,17 @@ func (a *OpenAIAdapter) parseError(err error) error {
 	}
 
 	return fmt.Errorf("请求失败，请稍后重试")
+}
+
+func isStreamProtocolError(err error) bool {
+	if err == nil {
+		return false
+	}
+
+	errStr := err.Error()
+	return strings.Contains(errStr, "unexpected end of JSON input") ||
+		strings.Contains(errStr, "invalid character") ||
+		strings.Contains(errStr, "cannot unmarshal")
 }
 
 func (a *OpenAIAdapter) TestChat(ctx context.Context) error {

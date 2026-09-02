@@ -38,7 +38,7 @@ export const api = {
   updateSettings: (json) => UpdateSettings(json),
 
   getModels: (apiKey) => GetModels(apiKey),
-  testConnection: (apiKey, model) => TestConnection(apiKey, model),
+  testConnection: (apiKey, model, baseURL) => TestConnection(apiKey, model, baseURL),
 
   triggerSolve: () => TriggerSolve(),
   triggerScreenshot: () => TriggerScreenshot(),
