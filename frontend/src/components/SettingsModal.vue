@@ -174,9 +174,6 @@ const screenshotConfig = computed({
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
   pointer-events: auto;
 
   /* Keep settings surfaces local so global popovers remain unchanged. */
