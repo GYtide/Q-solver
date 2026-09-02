@@ -16,6 +16,10 @@ const globalStylesSource = fs.readFileSync(
   new URL('../src/styles/global.css', import.meta.url),
   'utf8'
 )
+const domainSelectorSource = fs.readFileSync(
+  new URL('../src/components/DomainSelector.vue', import.meta.url),
+  'utf8'
+)
 
 function createRootStub() {
   const attributes = new Map()
@@ -82,4 +86,20 @@ test('provides neutral low contrast palettes for UI and syntax colors', () => {
   assert.match(globalStylesSource, /--hljs-deletion-bg/)
   assert.match(globalStylesSource, /--hljs-addition-bg/)
   assert.doesNotMatch(globalStylesSource, /filter:\s*grayscale/)
+})
+
+test('replaces role and scene emoji icons with one neutral outline square', () => {
+  assert.match(domainSelectorSource, /\[data-low-contrast="true"\][\s\S]*\.item-icon/)
+  assert.match(domainSelectorSource, /\.item-icon::before/)
+  assert.match(domainSelectorSource, /font-size:\s*0/)
+  assert.match(domainSelectorSource, /border:\s*1px\s+solid\s+currentColor/)
+})
+
+test('uses visibly muted grayscale text values in both themes', () => {
+  assert.match(designTokensSource, /--text-primary:\s*#c8c8c8/)
+  assert.match(designTokensSource, /--text-secondary:\s*#9e9e9e/)
+  assert.match(designTokensSource, /--text-muted:\s*#777777/)
+  assert.match(designTokensSource, /--text-primary:\s*#4a4a4a/)
+  assert.match(designTokensSource, /--text-secondary:\s*#666666/)
+  assert.match(designTokensSource, /--text-muted:\s*#888888/)
 })

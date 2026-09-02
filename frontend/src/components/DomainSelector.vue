@@ -129,6 +129,23 @@ function selectDomain(id) { emit('update:modelValue', id) }
 .domain-list::-webkit-scrollbar { width: 3px; }
 .domain-list::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
 
+[data-low-contrast="true"] .item-icon {
+  color: var(--text-secondary);
+  font-size: 0;
+}
+
+[data-low-contrast="true"] .item-icon::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+
+[data-low-contrast="true"] .domain-item.active .item-icon::before {
+  border-color: var(--accent);
+}
+
 .domain-item {
   display: flex;
   align-items: center;

@@ -317,10 +317,10 @@
   --scene-live: #b5b5b5;
   --scene-live-muted: rgba(181, 181, 181, 0.14);
 
-  --text-primary: #eeeeee;
-  --text-secondary: #b9b9b9;
-  --text-tertiary: rgba(185, 185, 185, 0.58);
-  --text-muted: #858585;
+  --text-primary: #c8c8c8;
+  --text-secondary: #9e9e9e;
+  --text-tertiary: rgba(158, 158, 158, 0.58);
+  --text-muted: #777777;
   --text-inverse: #161616;
   --border-active: var(--accent);
 
@@ -402,10 +402,10 @@
   --scene-live: #666666;
   --scene-live-muted: rgba(102, 102, 102, 0.10);
 
-  --text-primary: #242424;
-  --text-secondary: #5a5a5a;
-  --text-tertiary: rgba(90, 90, 90, 0.64);
-  --text-muted: #858585;
+  --text-primary: #4a4a4a;
+  --text-secondary: #666666;
+  --text-tertiary: rgba(102, 102, 102, 0.64);
+  --text-muted: #888888;
   --text-inverse: #ffffff;
   --border-active: var(--accent);
 
