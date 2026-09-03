@@ -118,3 +118,22 @@ test('uses visibly muted grayscale text values in both themes', () => {
   assert.match(designTokensSource, /--text-secondary:\s*#666666/)
   assert.match(designTokensSource, /--text-muted:\s*#888888/)
 })
+
+function getCssRule(selector) {
+  const escapedSelector = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  const match = globalStylesSource.match(new RegExp(`${escapedSelector}\\s*\\{([^}]*)\\}`))
+  assert.ok(match, `Expected CSS rule for ${selector}`)
+  return match[1]
+}
+
+test('keeps markdown code blocks transparent while preserving their borders', () => {
+  for (const selector of [
+    '.md-body pre',
+    '.md-body .code-block-container',
+    '.md-body .code-block-header',
+  ]) {
+    const rule = getCssRule(selector)
+    assert.match(rule, /background:\s*transparent;/, `${selector} should not paint a background`)
+    assert.match(rule, /border(?:-[^:]+)?:\s*1px\s+solid\s+var\(--code-border\)/, `${selector} should retain its border`)
+  }
+})
